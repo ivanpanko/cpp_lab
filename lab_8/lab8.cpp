@@ -1,49 +1,50 @@
+/*
+Завдання (Лаб 8, варіант 6):
+Розробити програму мовою C++ для наближеного обчислення суми трьох визначених інтегралів:
+S = \int_{0}^{1} (x^3 + 1) dx + \int_{0}^{\pi/4} cos(2x) dx + \int_{0}^{3} (1 / (x + 2)) dx.
+Для обчислення кожного інтеграла використати універсальну функцію integrate, яка реалізує
+метод правих прямокутників через вказівник на функцію, при n = 1000.
+*/
+
 #include <iostream>
 #include <cmath>
 
 using namespace std;
 
-// 1. Функція для обчислення інтеграла методом правих прямокутників
 double integrate(double (*f)(double), double a, double b, int n) {
-    double h = (b - a) / n; // Крок інтегрування
-    double sum = 0.0;       // Сума прямокутників
+    double h = (b - a) / n;
+    double sum = 0.0;
 
     for (int i = 1; i <= n; i++) {
-        double x = a + i * h; // Точка прямокутника (права межа)
-        sum += f(x);          // Додаємо значення функції в цій точці
+        double x = a + i * h;
+        sum += f(x);
     }
 
-    return h * sum; // Повертаємо обчислений інтеграл
+    return h * sum;
 }
 
-// 2. Підінтегральні функції для Варіанта 6
 double f1(double x) {
-    return x * x * x + 1; // x^3 + 1
+    return x * x * x + 1;
 }
 
 double f2(double x) {
-    return cos(2 * x);    // cos(2x)
+    return cos(2 * x);
 }
 
 double f3(double x) {
-    return 1.0 / (x + 2); // 1 / (x + 2)
+    return 1.0 / (x + 2);
 }
 
 int main() {
-    int n = 1000; // Кількість розбиттів за умовою
-
-    // Значення π (пі) для меж 2-ї функції
+    int n = 1000;
     double pi = 3.141592653589793;
 
-    // Обчислення кожного з трьох інтегралів
-    double I1 = integrate(f1, 0, 1, n);          // Межі [0; 1]
-    double I2 = integrate(f2, 0, pi / 4.0, n);   // Межі [0; π/4]
-    double I3 = integrate(f3, 0, 3, n);          // Межі [0; 3]
+    double I1 = integrate(f1, 0, 1, n);
+    double I2 = integrate(f2, 0, pi / 4.0, n);
+    double I3 = integrate(f3, 0, 3, n);
 
-    // Загальна сума інтегралів
     double S = I1 + I2 + I3;
 
-    // Виведення результатів
     cout << "I1 = " << I1 << endl;
     cout << "I2 = " << I2 << endl;
     cout << "I3 = " << I3 << endl;
