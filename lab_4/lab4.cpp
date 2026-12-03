@@ -1,47 +1,52 @@
-#include <iostream>
+/*
+Завдання 1 (варіант 6):
+Дано масив цілих чисел A[n], n <= 300. Розробити програму, яка обчислює суму 
+елементів масиву, якщо він упорядкований за зростанням, або добуток, якщо не 
+упорядкований. Масив вважається упорядкованим за зростанням, якщо A[i] <= A[i+1] 
+для i = 0, 1, 2, ..., n - 2.
+*/
 
+#include <iostream>
 using namespace std;
 
 int main() {
-    int n;
-    cout << "Vvedit rozmir masyvu n (n <= 300): ";
+    const int MAX_N = 300;
+    int n{};
+    int A[MAX_N];
+
+    cout << "Vvedit kilkist elementiv masyvu n (n <= 300): ";
     cin >> n;
 
-    // Перевірка обмеження n <= 300
-    if (n <= 0 || n > 300) {
-        cout << "Pomylka: n maye buty vid 1 do 300." << endl;
+    if (n <= 0 || n > MAX_N) {
+        cout << "Pomylka: nekorektne znachennia n!" << endl;
         return 1;
     }
 
-    int A[300];
-    cout << "Vvedit elementu masyvu: ";
+    cout << "Vvedit elementy masyvu:" << endl;
     for (int i = 0; i < n; i++) {
         cin >> A[i];
     }
 
-    // Перевірка на впорядкованість за зростанням[cite: 3]
-    bool is_sorted = true;
+    bool isSorted = true;
     for (int i = 0; i < n - 1; i++) {
         if (A[i] > A[i + 1]) {
-            is_sorted = false;
+            isSorted = false;
             break;
         }
     }
 
-    if (is_sorted) {
-        // Якщо упорядкований - обчислюємо суму[cite: 3]
-        long long sum = 0; 
+    if (isSorted) {
+        int sum = 0;
         for (int i = 0; i < n; i++) {
             sum += A[i];
         }
-        cout << "Masyv uporyadkovanyy. Suma = " << sum << endl;
+        cout << "Masyv uporiadkovanyi. Suma elementiv = " << sum << endl;
     } else {
-        // Якщо не упорядкований - обчислюємо добуток[cite: 3]
-        long long product = 1; 
+        long long product = 1;
         for (int i = 0; i < n; i++) {
             product *= A[i];
         }
-        cout << "Masyv ne uporyadkovanyy. Dobutok = " << product << endl;
+        cout << "Masyv ne uporiadkovanyi. Dobutok elementiv = " << product << endl;
     }
 
     return 0;
