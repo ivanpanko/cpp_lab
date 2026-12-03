@@ -1,49 +1,53 @@
-//Варіант 1: Використання динамічного масиву (вказівники, new та delete[])
-#include <iostream>
+/*
+Завдання 1 (Лаб 6, варіант 6 — динамічний масив):
+Дано масив цілих чисел A[n]. Розробити програму, яка обчислює суму елементів 
+масиву, якщо він упорядкований за зростанням, або добуток, якщо не упорядкований. 
+Масив вважається упорядкованим за зростанням, якщо A[i] <= A[i+1] 
+для i = 0, 1, 2, ..., n - 2.
+*/
 
+#include <iostream>
 using namespace std;
 
 int main() {
-    int n;
-    cout << "Vvedit rozmir masyvu n (n <= 300): ";
+    int n{};
+    cout << "Vvedit kilkist elementiv masyvu n: ";
     cin >> n;
 
-    if (n <= 0 || n > 300) {
-        cout << "Pomylka: n maye buty vid 1 do 300." << endl;
+    if (n <= 0) {
+        cout << "Pomylka: nekorektne znachennia n!" << endl;
         return 1;
     }
 
-    // Динамічне виділення пам'яті для масиву
     int* A = new int[n];
 
-    cout << "Vvedit elementu masyvu: ";
+    cout << "Vvedit elementy masyvu:" << endl;
     for (int i = 0; i < n; i++) {
         cin >> A[i];
     }
 
-    bool is_sorted = true;
+    bool isSorted = true;
     for (int i = 0; i < n - 1; i++) {
         if (A[i] > A[i + 1]) {
-            is_sorted = false;
+            isSorted = false;
             break;
         }
     }
 
-    if (is_sorted) {
-        long long sum = 0; 
+    if (isSorted) {
+        int sum = 0;
         for (int i = 0; i < n; i++) {
             sum += A[i];
         }
-        cout << "Masyv uporyadkovanyy. Suma = " << sum << endl;
+        cout << "Masyv uporiadkovanyi. Suma elementiv = " << sum << endl;
     } else {
-        long long product = 1; 
+        long long product = 1;
         for (int i = 0; i < n; i++) {
             product *= A[i];
         }
-        cout << "Masyv ne uporyadkovanyy. Dobutok = " << product << endl;
+        cout << "Masyv ne uporiadkovanyi. Dobutok elementiv = " << product << endl;
     }
 
-    // Обов'язкове звільнення виділеної пам'яті
     delete[] A;
 
     return 0;
